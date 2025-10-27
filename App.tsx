@@ -13,6 +13,7 @@ import CreateAccount from './components/CreateAccount';
 import ClientDashboard from './components/ClientDashboard';
 import AdminDashboard from './components/AdminDashboard';
 import { useLocalization } from './hooks/useLocalization';
+import { config } from './config';
 
 type Page = 'login' | 'createAccount' | 'dashboard';
 
@@ -33,11 +34,11 @@ function App() {
     try {
       if (user.role === UserRole.ADMIN) {
         const [usersRes, transfersRes, creditsRes, chatRes, settingsRes] = await Promise.all([
-          fetch('/api/users'),
-          fetch('/api/transfers'),
-          fetch('/api/credit-requests'),
-          fetch('/api/chats'),
-          fetch('/api/settings/block-messages')
+          fetch(`${config.apiUrl}/users`),
+          fetch(`${config.apiUrl}/transfers`),
+          fetch(`${config.apiUrl}/credit-requests`),
+          fetch(`${config.apiUrl}/chats`),
+          fetch(`${config.apiUrl}/settings/block-messages`)
         ]);
         setUsers(await usersRes.json());
         setTransfers(await transfersRes.json());
@@ -46,10 +47,10 @@ function App() {
         setBlockStepMessages(await settingsRes.json());
       } else {
         const [transfersRes, creditsRes, chatRes, settingsRes] = await Promise.all([
-            fetch(`/api/transfers/user/${user.id}`),
-            fetch(`/api/credit-requests/user/${user.id}`),
-            fetch(`/api/chats/user/${user.id}`),
-            fetch('/api/settings/block-messages')
+            fetch(`${config.apiUrl}/transfers/user/${user.id}`),
+            fetch(`${config.apiUrl}/credit-requests/user/${user.id}`),
+            fetch(`${config.apiUrl}/chats/user/${user.id}`),
+            fetch(`${config.apiUrl}/settings/block-messages`)
         ]);
         setTransfers(await transfersRes.json());
         setCreditRequests(await creditsRes.json());
@@ -73,7 +74,7 @@ function App() {
 
   const handleLogin = async (email: string, pass: string): Promise<User | null> => {
     try {
-      const response = await fetch('/api/login', {
+      const response = await fetch(`${config.apiUrl}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password: pass }),
@@ -101,7 +102,7 @@ function App() {
 
   const handleCreateAccount = async (name: string, email: string, pass: string) => {
     try {
-        const response = await fetch('/api/users', {
+        const response = await fetch(`${config.apiUrl}/users`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, email, password: pass }),
@@ -115,7 +116,7 @@ function App() {
   };
 
   const handleNewTransfer = async (transfer: Omit<Transfer, 'id' | 'createdAt' | 'status' | 'blockedStep'>) => {
-    const response = await fetch('/api/transfers', {
+    const response = await fetch(`${config.apiUrl}/transfers`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(transfer),
@@ -129,7 +130,7 @@ function App() {
   };
   
   const handleUpdateTransfer = async (updatedTransfer: Transfer) => {
-    await fetch(`/api/transfers/${updatedTransfer.id}`, {
+    await fetch(`${config.apiUrl}/transfers/${updatedTransfer.id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updatedTransfer),
@@ -138,7 +139,7 @@ function App() {
   };
   
   const handleNewCreditRequest = async (request: Omit<CreditRequest, 'id' | 'createdAt' | 'status'>) => {
-     await fetch('/api/credit-requests', {
+     await fetch(`${config.apiUrl}/credit-requests`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(request),
@@ -147,7 +148,7 @@ function App() {
   };
 
   const handleUpdateCreditRequest = async (updatedRequest: CreditRequest) => {
-     const response = await fetch(`/api/credit-requests/${updatedRequest.id}`, {
+     const response = await fetch(`${config.apiUrl}/credit-requests/${updatedRequest.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updatedRequest),
@@ -160,7 +161,7 @@ function App() {
   };
 
   const handleVerifyCode = async (transferId: string, step: number, code: string): Promise<boolean> => {
-    const response = await fetch('/api/transfers/verify-code', {
+    const response = await fetch(`${config.apiUrl}/transfers/verify-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ transferId, step, code }),
@@ -174,7 +175,7 @@ function App() {
   };
 
   const handleGenerateCode = async (transferId: string, step: number): Promise<string> => {
-    const response = await fetch('/api/transfers/generate-code', {
+    const response = await fetch(`${config.apiUrl}/transfers/generate-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ transferId, step }),
@@ -184,7 +185,7 @@ function App() {
   };
 
   const handleSendMessage = async (userId: number, message: ChatMessage) => {
-    await fetch(`/api/chats/user/${userId}`, {
+    await fetch(`${config.apiUrl}/chats/user/${userId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(message),
@@ -198,7 +199,7 @@ function App() {
   };
   
   const handleUpdateBlockStepMessages = async (messages: string[]) => {
-      await fetch('/api/settings/block-messages', {
+      await fetch(`${config.apiUrl}/settings/block-messages`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ messages }),

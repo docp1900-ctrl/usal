@@ -60,13 +60,22 @@ The PostgreSQL database includes the following tables:
 ```
 
 ## Recent Changes (October 27, 2025)
-- **Supabase Database Connection Verified (Latest)**:
+- **Mixed Deployment Configuration (Latest)**:
+  - ✅ Frontend configured for Hostinger shared hosting
+  - ✅ Backend configured for Render.com free tier
+  - ✅ CORS setup for cross-origin requests (Hostinger → Render)
+  - ✅ API URL configuration with environment variables
+  - ✅ Created deployment guides and automation scripts
+  - ✅ Added health check endpoint for monitoring
+  - ✅ Created .htaccess for React Router on Hostinger
+  - ✅ Build script for production deployment
+
+- **Supabase Database Connection Verified**:
   - ✅ Confirmed DATABASE_URL secret is properly configured
   - ✅ Database connection tested and working perfectly
   - ✅ All API endpoints returning data correctly from Supabase
   - ✅ Authentication system tested (login working)
   - ✅ Transfers and credit requests retrieving from database
-  - ✅ Deployment configured as autoscale (stateless with external DB)
   - Application fully operational with Supabase PostgreSQL backend
 
 - **GitHub Import to Replit**:
